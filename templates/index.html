@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cambodia Postal & Weather Finder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🇰🇭 Cambodia Finder</h1>
+
+    <p class="subtitle">
+        Postal Code Search & Live Weather Information
+    </p>
+
+    <!-- POSTAL CODE SEARCH -->
+
+    <section class="section">
+
+        <h2>📍 Postal Code Finder</h2>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="postal">
+
+            <input
+                type="text"
+                name="query"
+                placeholder="Province, district, commune or postal code"
+                value="{{ query }}"
+                required
+            >
+
+            <button type="submit">Search Postal Code</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if results %}
+
+        <h3>Search Results ({{ results|length }})</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Postal Code</th>
+                        <th>English Name</th>
+                        <th>Khmer Name</th>
+                        <th>Type</th>
+                        <th>Parent</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in results %}
+                    <tr>
+                        <td>{{ item.get('code', '') }}</td>
+                        <td>{{ item.get('name_en', '') }}</td>
+                        <td>{{ item.get('name_km', '') }}</td>
+                        <td>{{ item.get('type', '') }}</td>
+                        <td>{{ item.get('parent', '') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- WEATHER SEARCH -->
+
+    <section class="section weather-section">
+
+        <h2>🌤️ Weather Checker</h2>
+
+        <p>Check the current weather in any city.</p>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="weather">
+
+            <input
+                type="text"
+                name="weather_city"
+                placeholder="Enter city (e.g. Phnom Penh)"
+                value="{{ weather_query }}"
+                required
+            >
+
+            <button type="submit">Check Weather</button>
+        </form>
+
+        {% if weather_error %}
+            <p class="error">{{ weather_error }}</p>
+        {% endif %}
+
+        {% if city and weather %}
+
+        {% set current = weather.current %}
+
+        <div class="weather-card">
+
+            <h2>
+                {{ city.name }}, {{ city.country }}
+            </h2>
+
+            <p class="weather-description">
+                {{ weather.description }}
+            </p>
+
+            <div class="temperature">
+                {{ current.temperature_2m }}°C
+            </div>
+
+            <p>Feels Like: {{ current.apparent_temperature }}°C</p>
+
+            <div class="weather-details">
+
+                <div class="weather-item">
+                    💧
+                    <h3>{{ current.relative_humidity_2m }}%</h3>
+                    <p>Humidity</p>
+                </div>
+
+                <div class="weather-item">
+                    💨
+                    <h3>{{ current.wind_speed_10m }} km/h</h3>
+                    <p>Wind Speed</p>
+                </div>
+
+                <div class="weather-item">
+                    🌡️
+                    <h3>{{ current.temperature_2m }}°C</h3>
+                    <p>Temperature</p>
+                </div>
+
+            </div>
+
+            <p class="weather-time">
+                Local Time: {{ current.time }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <footer>
+        Cambodia Postal & Weather Finder
+        <br>
+        Weather data provided by Open-Meteo
+    </footer>
+
+</div>
+
+</body>
+</html>

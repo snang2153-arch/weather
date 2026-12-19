@@ -1,0 +1,373 @@
+
+/* =====================================
+   CAMBODIA POSTAL & WEATHER FINDER
+   PREMIUM DARK GLASS UI
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #38bdf8;
+    --secondary: #818cf8;
+    --background: #080f20;
+    --card: rgba(20, 35, 65, 0.75);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.15);
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 10% 10%, #163d68 0%, transparent 35%),
+        radial-gradient(circle at 90% 80%, #312e81 0%, transparent 35%),
+        var(--background);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.container > h1 {
+    text-align: center;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+
+    background: linear-gradient(
+        90deg,
+        #38bdf8,
+        #818cf8,
+        #c084fc
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* SECTION CARDS */
+
+.section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 25px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.section:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    transform: translateY(-3px);
+}
+
+.section h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+    color: #7dd3fc;
+}
+
+.section > p {
+    color: var(--muted);
+}
+
+/* SEARCH FORM */
+
+.section form {
+    display: flex;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.section input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: white;
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+.section input::placeholder {
+    color: #8494aa;
+}
+
+.section input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+/* BUTTONS */
+
+.section button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #38bdf8,
+        #6366f1
+    );
+
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(56, 189, 248, 0.2);
+}
+
+.section button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4);
+}
+
+.section button:active {
+    transform: scale(0.97);
+}
+
+/* RESULTS */
+
+.section h3 {
+    color: #e2e8f0;
+    margin: 20px 0 15px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+
+    background: rgba(8, 15, 32, 0.6);
+    color: #e2e8f0;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: rgba(56, 189, 248, 0.13);
+    color: #7dd3fc;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(56, 189, 248, 0.09);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* WEATHER CARD */
+
+.weather-card {
+    margin-top: 25px;
+    padding: 35px 25px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at top right, #2563eb, transparent 55%),
+        linear-gradient(135deg, #12335f, #172554);
+
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: 22px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.weather-card h2 {
+    color: white;
+    font-size: 26px;
+}
+
+.weather-description {
+    font-size: 19px;
+    color: #bae6fd;
+    margin: 12px 0;
+}
+
+.temperature {
+    font-size: clamp(55px, 10vw, 85px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    margin: 15px 0;
+    color: white;
+
+    text-shadow: 0 0 25px rgba(125, 211, 252, 0.25);
+}
+
+/* WEATHER DETAILS */
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.weather-item {
+    padding: 22px 12px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+
+    transition: 0.3s ease;
+}
+
+.weather-item:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-4px);
+}
+
+.weather-item h3 {
+    font-size: 21px;
+    margin: 10px 0 5px;
+    color: white;
+}
+
+.weather-item p {
+    font-size: 13px;
+    color: #bfdbfe;
+}
+
+.weather-time {
+    margin-top: 28px;
+    color: #bfdbfe;
+    font-size: 13px;
+}
+
+/* ERROR MESSAGE */
+
+.error {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 15px 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 25px 12px;
+    }
+
+    .section {
+        padding: 20px 15px;
+    }
+
+    .section form {
+        flex-direction: column;
+    }
+
+    .section button {
+        width: 100%;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-card {
+        padding: 25px 15px;
+    }
+
+    .temperature {
+        font-size: 60px;
+    }
+}
+
+/* SMOOTH ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section {
+    animation: fadeIn 0.6s ease both;
+}
+
+.weather-card {
+    animation: fadeIn 0.7s ease both;
+}
